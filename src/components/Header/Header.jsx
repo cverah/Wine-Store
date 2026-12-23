@@ -1,38 +1,74 @@
-import { Container } from "@mui/material";
-import IconBarMovile from "./IconBarMovile";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
+import { FaWhatsapp } from "react-icons/fa";
 import Logo from "./Logo";
 import ItemMenu from "./ItemMenu";
 import HeaderMobile from "./HeaderMobile";
-import { useState } from "react";
+import { generalWhatsAppUrl } from "../../url_whatsapp";
 
 const Header = () => {
   const [openMenuMobile, setOpenMenuMobile] = useState(false);
+  const { pathname } = useLocation();
 
-  function handleMenuMobile(event) {
-    event.preventDefault();
-    setOpenMenuMobile(!openMenuMobile);
-  }
+  useEffect(() => {
+    setOpenMenuMobile(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!openMenuMobile) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpenMenuMobile(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [openMenuMobile]);
+
+  const toggleMenu = () => setOpenMenuMobile((isOpen) => !isOpen);
+  const closeMenu = () => setOpenMenuMobile(false);
 
   return (
-    <nav className="bg-gradient-to-br from-red-900 to-pink-500 sticky top-0 z-50 mb-2">
-      <Container className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
-        <div className="relative flex h-16 items-center justify-between">
-          <div
-            className="flex flex-shrink-0 items-center"
-            onClick={handleMenuMobile}
-          >
-            <IconBarMovile />
-          </div>
-          <div className="flex flex-1 items-center justify-center sm:items-center sm:justify-between">
-            <Logo handleMenuMobile={handleMenuMobile} />
+    <header className="safe-top sticky top-0 z-40 border-b border-sand/70 bg-cream">
+      <div className="container-page">
+        <div className="flex h-16 items-center justify-between gap-3">
+          <Logo />
+
+          <div className="flex items-center gap-2">
             <ItemMenu />
+            <a
+              href={generalWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden min-h-[44px] items-center gap-2 rounded-full bg-wine px-4 text-sm font-semibold text-cream transition-colors duration-200 hover:bg-wine-dark lg:inline-flex"
+            >
+              <FaWhatsapp aria-hidden="true" className="h-5 w-5" />
+              Consultar por WhatsApp
+            </a>
+            <button
+              type="button"
+              onClick={toggleMenu}
+              aria-expanded={openMenuMobile}
+              aria-controls="mobile-menu"
+              aria-label={openMenuMobile ? "Cerrar menú" : "Abrir menú"}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-wine/20 text-wine transition-colors duration-200 hover:bg-cream-dark md:hidden"
+            >
+              {openMenuMobile ? (
+                <CloseIcon aria-hidden="true" />
+              ) : (
+                <MenuIcon aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
-      </Container>
+      </div>
 
-      {/* <!-- Mobile menu, show/hide based on menu state. --> */}
-      <HeaderMobile isOpen={openMenuMobile} />
-    </nav>
+      <HeaderMobile isOpen={openMenuMobile} onClose={closeMenu} />
+    </header>
   );
 };
 

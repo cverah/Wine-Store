@@ -1,3 +1,186 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    background-color: #5e1b2a;
+    color: #faf6ee;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b08d57;
+    outline-offset: 3px;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl;
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-wine px-5 py-2.5 text-sm font-semibold text-cream transition-colors duration-200 hover:bg-wine-dark disabled:cursor-not-allowed disabled:opacity-60;
+    min-height: 2.75rem;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-wine/30 bg-cream-soft px-5 py-2.5 text-sm font-semibold text-wine transition-colors duration-200 hover:border-wine hover:bg-cream-dark disabled:cursor-not-allowed disabled:opacity-60;
+    min-height: 2.75rem;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-sand/70 bg-cream-soft shadow-soft;
+  }
+}
+
+@layer utilities {
+  .modal-scroll {
+    max-height: calc(100vh - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .floating-whatsapp {
+    bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    right: max(0.75rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (min-width: 640px) {
+  .container-page {
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-page {
+    padding-left: max(2rem, env(safe-area-inset-left, 0px));
+    padding-right: max(2rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Interactions limited to devices that support hover */
+@media (hover: hover) {
+  .card-interactive {
+    transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+  }
+
+  .card-interactive:hover {
+    transform: translateY(-3px);
+    border-color: #d8c7b1;
+    box-shadow: 0 22px 48px -30px rgba(52, 16, 26, 0.55);
+  }
+
+  .card-interactive:hover .card-image {
+    transform: scale(1.035);
+  }
+}
+
+.card-image {
+  transition: transform 450ms ease;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-entry {
+  animation: hero-rise 600ms ease-out both;
+}
+
+.hero-entry-delay {
+  animation: hero-rise 600ms ease-out 120ms both;
+}
+
+@keyframes fab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.floating-enter {
+  animation: fab-enter 220ms ease-out both;
+}
+
+.mobile-menu-enter {
+  animation: menu-drop 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-entry,
+  .hero-entry-delay,
+  .mobile-menu-enter,
+  .floating-enter {
+    animation: none;
+  }
+
+  .card-image,
+  .card-interactive {
+    transition: none;
+  }
+
+  .card-interactive:hover {
+    transform: none;
+  }
+}
