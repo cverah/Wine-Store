@@ -1,43 +1,57 @@
 import PropTypes from "prop-types";
-import { Link } from "react-router-dom";
-const HeaderMobile = ({ isOpen }) => {
-  return (
-    <div className={`sm:hidden ${isOpen ? "block" : "hidden"}`}>
-      <hr />
-      <div className="space-y-1 px-2 pb-3 pt-2">
-        {/* <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-gray-700 hover:text-white" --> */}
+import { NavLink } from "react-router-dom";
+import { FaWhatsapp } from "react-icons/fa";
+import { generalWhatsAppUrl } from "../../url_whatsapp";
 
-        <Link
-          to="/"
-          className=" text-white block rounded-md px-3 py-2 text-base uppercase hover:underline underline-offset-4 font-medium"
+const menuItems = [
+  { to: "/", label: "Inicio", end: true },
+  { to: "/catalogo", label: "Catálogo" },
+  { to: "/contacto", label: "Contacto" },
+];
+
+const HeaderMobile = ({ isOpen, onClose }) => {
+  return (
+    <div
+      id="mobile-menu"
+      hidden={!isOpen}
+      className={`${isOpen ? "mobile-menu-enter" : ""} border-t border-sand/70 bg-cream md:hidden`}
+    >
+      <nav aria-label="Navegación móvil" className="container-page flex flex-col gap-1 py-4">
+        {menuItems.map(({ to, label, end }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            onClick={onClose}
+            className={({ isActive }) =>
+              `flex min-h-[44px] items-center rounded-xl px-4 text-base font-medium transition-colors duration-200 ${
+                isActive
+                  ? "bg-cream-dark text-wine"
+                  : "text-ink/80 hover:bg-cream-dark/70 hover:text-wine"
+              }`
+            }
+          >
+            {label}
+          </NavLink>
+        ))}
+        <a
+          href={generalWhatsAppUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onClose}
+          className="btn-primary mt-3 w-full"
         >
-          Inicio
-        </Link>
-        <Link
-          to="/catalogo"
-          className="text-white block rounded-md px-3 py-2 text-base uppercase hover:underline underline-offset-4 font-medium"
-        >
-          Catalogo
-        </Link>
-        <Link
-          to="/contacto"
-          className="text-white block rounded-md px-3 py-2 text-base uppercase hover:underline underline-offset-4 font-medium"
-        >
-          Contacto
-        </Link>
-        {/* <a
-          href="#"
-          className="text-white block rounded-md px-3 py-2 text-base uppercase hover:underline underline-offset-4 font-medium"
-        >
-          Calendar
-        </a> */}
-      </div>
+          <FaWhatsapp aria-hidden="true" className="h-5 w-5" />
+          Consultar por WhatsApp
+        </a>
+      </nav>
     </div>
   );
 };
 
 HeaderMobile.propTypes = {
   isOpen: PropTypes.bool,
+  onClose: PropTypes.func,
 };
 
 export default HeaderMobile;

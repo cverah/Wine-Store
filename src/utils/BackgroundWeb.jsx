@@ -1,15 +1,16 @@
 import PropTypes from "prop-types";
+
 const BackgroundWeb = ({ imagesURL }) => {
   return (
-    <div
-      className={`inset-0 fixed z-0 `}
-      style={{
-        backgroundImage: `url(${imagesURL})`,
-        backgroundSize: "100% 100%", // 100 horizontal 100 vertical con cover solo agrnada la imagen
-        backgroundRepeat: "no-repeat",
-        opacity: "0.3",
-      }}
-    ></div>
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url(${imagesURL})`,
+        }}
+      />
+      <div className="absolute inset-0 bg-cream/80" />
+    </div>
   );
 };
 

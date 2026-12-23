@@ -1,23 +1,23 @@
-import styled from "@emotion/styled";
+import { Link } from "react-router-dom";
 import ImgLogo from "../../assets/icons/NotoGrapes.svg";
-import { useNavigate } from "react-router-dom";
-
-const P = styled.p`
-  -webkit-text-stroke: 0.1px white;
-`;
 
 const Logo = () => {
-  const navigate = useNavigate();
   return (
-    <div
-      className="flex gap-5 items-center cursor-pointer"
-      onClick={() => navigate("/")}
+    <Link
+      to="/"
+      aria-label="Vinos Abancay, ir al inicio"
+      className="flex items-center gap-2.5 rounded-full py-1 pr-2"
     >
-      <img className="w-auto h-12" src={ImgLogo} alt="Logo Company" />
-      <P className="text-3xl sm:text-xl md:text-2xl lg:text-3xl xl:text-3xl font-bold text-orange-600">
-        VINOS ABANCAY
-      </P>
-    </div>
+      <span
+        aria-hidden="true"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream-dark/80"
+      >
+        <img src={ImgLogo} alt="" className="h-7 w-7" width="28" height="28" />
+      </span>
+      <span className="font-display text-xl font-bold leading-none tracking-tight text-wine sm:text-2xl">
+        Vinos Abancay
+      </span>
+    </Link>
   );
 };
 

@@ -5,8 +5,10 @@ export const messageSuccess = (message_title = "Registered Successfully") =>
     icon: "success",
     title: message_title,
     showConfirmButton: true,
+    confirmButtonColor: "#5E1B2A",
+    confirmButtonText: "Entendido",
     customClass: {
-      title: "custom-title-class", // Nombre de la clase CSS personalizada para el título
+      title: "custom-title-class",
     },
   });
 
@@ -15,6 +17,7 @@ export const messageError = (error) =>
     icon: "error",
     title: "Oops...",
     text: error,
+    confirmButtonColor: "#5E1B2A",
   });
 
 export const alertDelete = (textConfirmButton = "Yes, delete it!") =>
